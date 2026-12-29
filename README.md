@@ -23,7 +23,7 @@ Establish a playable combat foundation before expanding scope:
 - Defensive timing and enemy responses.
 - Combo flow and ability integration.
 
-## Documentation
+## Playable prototype\n- [3D arena source](prototype/arena/index.html)\n- [Arena implementation and test record](docs/prototype/ARENA_BUILD.md)\n\n## Documentation
 - [Core design](docs/game-design/CORE_DESIGN.md)
 - [Combat foundation](docs/gameplay/COMBAT_FOUNDATION.md)
 - [Production roadmap](docs/production/ROADMAP.md)
