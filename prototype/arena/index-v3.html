@@ -54,7 +54,7 @@ function dodge(){if(!started||p.dodge>0||p.st<22||p.attack>0)return;let x=(keys.
 function swap(){if(!started||p.dodge>0)return;p.active=p.active==='ren'?'rio':'ren';p.st=Math.min(100,p.st+5);say(p.active==='ren'?'رين — كاتانا دقيقة':'ريو — خيوط الحبر');}
 function ability(n){if(!started||p.abilityCd>0||p.st<32||e.dead)return;p.st-=32;p.abilityCd=2.6;p.abilityFx=.42;p.abilityKind=n;let d=Math.hypot(e.x-p.x,e.z-p.z),dx=e.x-p.x,dz=e.z-p.z,fx=fwd(p.yaw);
  if(p.active==='ren'){if(n===1){if(d>0.1){p.vx=dx/d*10.5;p.vz=dz/d*10.5;}p.dodge=.24;if(d<5.1)hurtEnemy(25,'ren');say('اندفاع ما ينكسر')}else{if(d<2.9)hurtEnemy(46,'ren');else say('اقترب من الخصم لتنفيذ ضربة القمر');}}
- else{if(n===1){if(d<5.4){hurtEnemy(23,'rio');e.snared=1.15;}else say('الخصم خارج مدى الخيوط');}else{if(d<4.1){hurtEnemy(34,'rio');e.snared=.85;}else say('اقترب لإطلاق انفجار الحبر');}}
+ else{if(n===1){if(d<5.4){hurtEnemy(23,'rio');e.snared=1.15;say('خيوط ريو — تعطيل الحارس');}else say('الخصم خارج مدى الخيوط');}else{if(d<4.1){hurtEnemy(34,'rio');e.snared=.85;say('انفجار الحبر — الحارس متجمد');}else say('اقترب لإطلاق انفجار الحبر');}}
 }
 function hurtEnemy(v,source='weapon'){if(e.dead)return;e.hp=Math.max(0,e.hp-v);e.hit=.32;e.state='stagger';e.timer=source==='rio'?.62:.5;e.attackResolved=true;p.chainTimer=1.65;p.chain=Math.min(3,p.chain+1);shake=.07;if(e.hp<=0){e.dead=true;e.state='dead';endRound(1);say('سقط الحارس — اضغط Enter للإعادة')}}
 function endRound(score){try{window.parent.postMessage({source:'mable-playable',type:'round_end',score},'*')}catch(_){}}
